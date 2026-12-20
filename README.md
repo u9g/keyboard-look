@@ -1,4 +1,4 @@
-# Keyboard Look (Fabric, Minecraft 26.4.1)
+# Keyboard Look (Fabric, Minecraft 26.4 / 26.4.1)
 
 Play Minecraft without a mouse or trackpad.
 
@@ -14,7 +14,7 @@ All keys are rebindable under Options → Controls → Key Binds → "Keyboard L
 Note: vanilla binds **L** to Advancements. Rebind or unbind Advancements in Controls to avoid the conflict.
 
 ## Install
-1. Install Fabric Loader 0.20.1+ for Minecraft 26.4.1, plus Fabric API.
+1. Install Fabric Loader 0.20.1+ for Minecraft 26.4 or 26.4.1, plus Fabric API.
 2. Drop `keyboard-look-1.0.0.jar` into your `mods` folder.
 
 ## Build
