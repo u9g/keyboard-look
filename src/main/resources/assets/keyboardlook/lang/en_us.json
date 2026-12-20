@@ -1,0 +1,9 @@
+{
+  "key.category.keyboardlook.controls": "Keyboard Look",
+  "key.keyboardlook.look_up": "Look Up",
+  "key.keyboardlook.look_left": "Look Left",
+  "key.keyboardlook.look_down": "Look Down",
+  "key.keyboardlook.look_right": "Look Right",
+  "key.keyboardlook.left_click": "Left Click (Attack/Break)",
+  "key.keyboardlook.right_click": "Right Click (Use/Place)"
+}

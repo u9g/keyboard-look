@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "keyboardlook",
+  "version": "${version}",
+  "name": "Keyboard Look",
+  "description": "Play without a mouse or trackpad: I/J/K/L turn the camera, U left-clicks, O right-clicks. All keys are rebindable in Controls.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.keyboardlook.KeyboardLook"] },
+  "mixins": ["keyboardlook.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.0",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
