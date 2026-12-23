@@ -9,9 +9,9 @@
   "entrypoints": { "client": ["com.keyboardlook.KeyboardLook"] },
   "mixins": ["keyboardlook.mixins.json"],
   "depends": {
-    "fabricloader": ">=0.20.0",
-    "minecraft": "~26.4",
-    "java": ">=25",
+    "fabricloader": ">=${loader}",
+    "minecraft": "${minecraft}",
+    "java": ">=${java}",
     "fabric-api": "*"
   }
 }

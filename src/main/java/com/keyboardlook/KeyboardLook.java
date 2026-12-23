@@ -4,7 +4,10 @@ import com.keyboardlook.mixin.KeyMappingAccessor;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+//? if >=26.1 {
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+//?} else
+//import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
@@ -40,13 +43,16 @@ public class KeyboardLook implements ClientModInitializer {
     }
 
     private static KeyMapping register(String name, int key) {
-        return KeyMappingHelper.registerKeyMapping(
-                new KeyMapping("key.keyboardlook." + name, InputConstants.Type.KEYBOARD, key, CATEGORY));
+        KeyMapping mapping = new KeyMapping("key.keyboardlook." + name, key, CATEGORY);
+        //? if >=26.1 {
+        return KeyMappingHelper.registerKeyMapping(mapping);
+        //?} else
+        //return KeyBindingHelper.registerKeyBinding(mapping);
     }
 
     /** Mirror the U/O keys onto vanilla's attack/use mappings, as if the mouse buttons were pressed. */
     private static void forwardClicks(Minecraft mc) {
-        boolean inGame = mc.player != null && mc.gui.screen() == null;
+        boolean inGame = mc.player != null && !isScreenOpen(mc);
         leftWasDown = forward(leftClick.isDown() && inGame, leftWasDown, mc.options.keyAttack);
         rightWasDown = forward(rightClick.isDown() && inGame, rightWasDown, mc.options.keyUse);
     }
@@ -62,9 +68,16 @@ public class KeyboardLook implements ClientModInitializer {
         return down;
     }
 
+    private static boolean isScreenOpen(Minecraft mc) {
+        //? if >=26.2 {
+        return mc.gui.screen() != null;
+        //?} else
+        //return mc.screen != null;
+    }
+
     /** Called every frame (from MouseHandler) so camera movement is smooth regardless of tick rate. */
     public static void turnCamera(Minecraft mc, double deltaSeconds) {
-        if (mc.player == null || mc.gui.screen() != null || !mc.isWindowActive()) return;
+        if (mc.player == null || isScreenOpen(mc) || !mc.isWindowActive()) return;
         double yaw = 0, pitch = 0;
         if (lookLeft.isDown()) yaw -= 1;
         if (lookRight.isDown()) yaw += 1;

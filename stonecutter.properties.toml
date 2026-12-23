@@ -1,0 +1,15 @@
+mod.id = "keyboardlook"
+mod.archive = "keyboard-look"
+mod.version = "1.0.0"
+
+loomx.loom_version = "1.20.2"
+
+["1.21.11"]
+mod.mc_compat = "1.21.11"
+deps.fabric_loader = "0.18.4"
+deps.fabric_api = "0.141.7+1.21.11"
+
+["26.4"]
+mod.mc_compat = "~26.4"
+deps.fabric_loader = "0.20.1"
+deps.fabric_api = "0.169.4+26.4"
